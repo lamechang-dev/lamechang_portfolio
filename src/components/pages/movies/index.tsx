@@ -12,7 +12,6 @@ import { getImageProps } from "next/image";
 import PageContainer from "src/components/ui/PageContainer";
 import { Typography } from "src/components/ui/Typography";
 import { getImageUrlFromMovie } from "src/domain/movies/getter";
-import { POSTER_BLUR_IMAGE_BASE64 } from "src/domain/movies/constants";
 import { FadeInImage } from "src/components/ui/FadeInImage";
 import { Movie } from "src/domain/movies/model";
 import { CommonData } from "src/lib/getCommonData";
@@ -62,8 +61,6 @@ const MovieCard = ({ movie }: { movie: Movie }) => {
       >
         <Link href={`/movies/${movie.id}`}>
           <FadeInImage
-            placeholder="blur"
-            blurDataURL={POSTER_BLUR_IMAGE_BASE64}
             src={getImageUrlFromMovie(isMobile, movie)}
             alt={movie.title}
             className={clsx("text-center", "rounded-md")}
