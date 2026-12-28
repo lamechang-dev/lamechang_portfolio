@@ -9,7 +9,6 @@ import { IconButton } from "src/components/ui/IconButton";
 import { isMobile } from "react-device-detect";
 import { RateStars } from "../../../ui/RateStars/index";
 import { getImageUrlFromMovie } from "src/domain/movies/getter";
-import { POSTER_BLUR_IMAGE_BASE64 } from "src/domain/movies/constants";
 import { FadeInImage } from "src/components/ui/FadeInImage";
 import CollapsibleText from "src/components/ui/CollapsibleText";
 import { useRef, useState } from "react";
@@ -68,8 +67,6 @@ const MovieDetailSection: React.FC<Props> = ({
     >
       {/* Poster image - fits full width, aspect ratio preserved */}
       <FadeInImage
-        placeholder="blur"
-        blurDataURL={POSTER_BLUR_IMAGE_BASE64}
         src={getImageUrlFromMovie(isMobile, movie)}
         className="w-full cursor-pointer"
         onClick={handleToggle}
