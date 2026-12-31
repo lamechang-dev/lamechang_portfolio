@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { createStore, Provider as JotaiProvider } from "jotai";
 import PageTemplate from "src/components/ui/PageTemplate";
 import Seo from "src/lib/seo";
@@ -12,7 +12,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const store = createStore();
+  // 描画のたびに作り直すと、ページ遷移でテーマなどの状態が初期値に戻ってしまう
+  const [store] = useState(() => createStore());
 
   return (
     <html lang="en" className={`${comfortaa.variable} ${roboto.variable}`}>
