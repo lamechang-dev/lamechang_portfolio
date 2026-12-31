@@ -1,6 +1,7 @@
+import { useLayoutEffect } from "react";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { CssBaseline } from "@mui/material";
-import { muiThemeType } from "src/context/ui/theme/index";
+import { LIGHT_THEME_PENDING, muiThemeType } from "src/context/ui/theme/index";
 import { useGlobalValue } from "src/context/hooks";
 import { CursorGlow } from "src/components/ui/CursorGlow";
 import { useBodyBackgroundColor } from "src/lib/useBodyBackgroundColor";
@@ -18,6 +19,12 @@ const PageTemplate: React.VFC<PageTemplateProps> = ({ children }) => {
   const headerVisible = useGlobalValue(isHeaderVisible);
 
   useBodyBackgroundColor(theme.palette.background.default);
+
+  useLayoutEffect(() => {
+    if (themeType === "light") {
+      document.documentElement.removeAttribute(LIGHT_THEME_PENDING);
+    }
+  }, [themeType]);
 
   return (
     <ThemeProvider theme={theme}>
