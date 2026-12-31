@@ -113,13 +113,9 @@ const MoviesPageComponent: NextPage<CommonData> = ({ myFavoriteMovieList }) => {
                   clickable
                   onClick={() => handleClickGenreChip(genre)}
                   id={genre?.id}
-                  variant={
-                    selectedGenres.find(
-                      (selectedGenre) => selectedGenre.id === genre?.id
-                    )
-                      ? "fill"
-                      : "outlined"
-                  }
+                  selected={selectedGenres.some(
+                    (selectedGenre) => selectedGenre.id === genre.id
+                  )}
                 />
               ))}
           </div>

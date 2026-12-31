@@ -197,7 +197,6 @@ const MovieDetailSection: React.FC<Props> = ({
               text={genre?.name}
               key={genre?.id}
               id={genre?.id}
-              variant="outlined"
             />
           ))}
         </div>

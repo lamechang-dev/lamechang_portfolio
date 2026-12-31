@@ -7,7 +7,7 @@ import { muiThemeType } from "src/context/ui/theme";
 type Props = {
   text?: string;
   clickable?: boolean;
-  variant?: "outlined" | "fill";
+  selected?: boolean;
   onClick?: (id: number) => void;
   id?: number;
 };
@@ -15,11 +15,11 @@ type Props = {
 const Chip: React.FC<Props> = ({
   text,
   clickable = false,
-  variant = "fill",
+  selected = false,
   onClick,
   id,
 }) => {
-  const themeType = useGlobalValue(muiThemeType);
+  const isLight = useGlobalValue(muiThemeType) === "light";
 
   const handleClick = useCallback(() => {
     id && onClick?.(id);
@@ -30,23 +30,30 @@ const Chip: React.FC<Props> = ({
       onClick={handleClick}
       className={clsx(
         "break-keep",
-        "px-2",
+        "px-3",
         "py-1",
-        "rounded-xl",
+        "rounded-full",
+        "border",
         "self-start",
         "transition",
-        variant === "fill"
-          ? themeType === "light"
-            ? "bg-lightPaper"
-            : "bg-darkPaper"
-          : "",
-        themeType === "light" ? "border-lightPaper" : "border-darkPaper",
-        "border-2",
-        clickable && "cursor-pointer"
+        selected
+          ? isLight
+            ? "border-transparent bg-lightSecondaryMain"
+            : "border-white/35 bg-darkPaper"
+          : isLight
+          ? "border-transparent bg-white/40"
+          : "border-transparent bg-darkPaper/30",
+        clickable && [
+          "cursor-pointer",
+          !selected && (isLight ? "hover:bg-white/70" : "hover:bg-darkPaper/60"),
+        ]
       )}
     >
       {text && (
-        <Typography className="text-[12px]" variant="body1">
+        <Typography
+          className={clsx("text-[12px]", selected && "text-white")}
+          variant="body1"
+        >
           {text}
         </Typography>
       )}
