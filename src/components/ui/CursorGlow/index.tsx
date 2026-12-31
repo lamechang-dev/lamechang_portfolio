@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { THEME_BACKGROUND } from "src/context/ui/theme";
 
 type Props = {
   isDark?: boolean;
@@ -59,10 +58,7 @@ export const CursorGlow: React.FC<Props> = ({ isDark = false }) => {
         inset: 0,
         pointerEvents: "none",
         zIndex: 0,
-        // iOS 26 以降の Safari は、画面端にある fixed 要素の背景色を上下のバーに使う。
-        // グラデーションだけだと最初の色のまま固定され、テーマの変更に追従しない
-        backgroundColor: THEME_BACKGROUND[isDark ? "dark" : "light"],
-        backgroundImage: `radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), ${glowColor}, transparent 40%)`,
+        background: `radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), ${glowColor}, transparent 40%)`,
       }}
     />
   );
