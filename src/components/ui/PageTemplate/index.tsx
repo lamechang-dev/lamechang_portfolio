@@ -53,16 +53,16 @@ export const useThemeValue = () => {
     typography: {
       fontFamily: commonTheme.typography.fontFamily,
       allVariants: {
-        color: "#035169",
+        color: "#16323d",
       },
     },
     palette: {
       mode: "light",
       background: {
-        default: "#cbdfe0",
+        default: "#f6f9fa",
       },
       primary: {
-        main: "#035169",
+        main: "#16323d",
         contrastText: "#BCBA70",
       },
       secondary: {

@@ -41,11 +41,11 @@ const Chip: React.FC<Props> = ({
             ? "border-transparent bg-lightSecondaryMain"
             : "border-white/35 bg-darkPaper"
           : isLight
-          ? "border-transparent bg-white/40"
+          ? "border-transparent bg-lightPrimaryMain/[.07]"
           : "border-transparent bg-darkPaper/30",
         clickable && [
           "cursor-pointer",
-          !selected && (isLight ? "hover:bg-white/70" : "hover:bg-darkPaper/60"),
+          !selected && (isLight ? "hover:bg-lightPrimaryMain/[.14]" : "hover:bg-darkPaper/60"),
         ]
       )}
     >

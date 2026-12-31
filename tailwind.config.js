@@ -35,8 +35,8 @@ module.exports = {
         "fade-in-up": "fade-in-up 0.4s ease-out both",
       },
       colors: {
-        lightDefault: "#cbdfe0",
-        lightPrimaryMain: "#035169",
+        lightDefault: "#f6f9fa",
+        lightPrimaryMain: "#16323d",
         lightSecondaryMain: "#027FA3",
         lightPaper: "#FFFFFF",
         darkDefault: "#11202c",

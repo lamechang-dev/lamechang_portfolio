@@ -75,9 +75,9 @@ const HeaderMenuBar: React.FC = () => {
           </Link>
         </Box>
         <Box>
-          <LightButton color="secondary" onClick={handleClickLightButton} />
+          <LightButton color="primary" onClick={handleClickLightButton} />
           <MenuButton
-            color="secondary"
+            color="primary"
             aria-haspopup="true"
             onClick={handleClickMenuButton}
           />
