@@ -16,9 +16,13 @@ jest.mock(
     }
 );
 
-const closeDetail = (historyLength: number) => {
+const renderDetail = (historyLength: number) => {
   jest.spyOn(window.history, "length", "get").mockReturnValue(historyLength);
   render(<MovieDetailPageComponent movie={{ id: 1, title: "A", genres: [] }} />);
+};
+
+const closeDetail = (historyLength: number) => {
+  renderDetail(historyLength);
   fireEvent.click(screen.getByText("close"));
 };
 
@@ -34,6 +38,20 @@ describe("映画詳細を閉じたとき", () => {
   it("履歴がなければ一覧へ遷移する", () => {
     closeDetail(1);
     expect(router.push).toHaveBeenCalledWith("/movies");
+    expect(router.back).not.toHaveBeenCalled();
+  });
+
+  it("Esc キーでも閉じる", () => {
+    renderDetail(2);
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(router.back).toHaveBeenCalledTimes(1);
+  });
+
+  it("背景のクリックでは閉じない", () => {
+    renderDetail(2);
+    const container = document.querySelector(".MuiDialog-container")!;
+    fireEvent.mouseDown(container);
+    fireEvent.click(container);
     expect(router.back).not.toHaveBeenCalled();
   });
 });

@@ -27,7 +27,7 @@ const MovieDetailPageComponent: NextPage<Props> = ({ movie }) => {
     return () => setHeaderVisible(true);
   }, [setHeaderVisible]);
 
-  const handleClickCloseIconButton = useCallback(() => {
+  const handleClose = useCallback(() => {
     // push だと一覧の先頭に戻ってしまうため、履歴があれば戻って
     // スクロール位置を復元する
     if (window.history.length > 1) {
@@ -49,16 +49,19 @@ const MovieDetailPageComponent: NextPage<Props> = ({ movie }) => {
           {isMobile ? (
             <MovieDetailSection
               movie={movie}
-              onClickCloseButton={handleClickCloseIconButton}
+              onClickCloseButton={handleClose}
             />
           ) : (
             <Dialog
               open={true}
+              onClose={(_, reason) => {
+                if (reason === "escapeKeyDown") handleClose();
+              }}
               className="mx-auto aspect-[780/1170] h-[100vh]"
             >
               <MovieDetailSection
                 movie={movie}
-                onClickCloseButton={handleClickCloseIconButton}
+                onClickCloseButton={handleClose}
               />
             </Dialog>
           )}
