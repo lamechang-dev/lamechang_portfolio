@@ -3,7 +3,7 @@
 import { CssBaseline, Dialog, ThemeProvider } from "@mui/material";
 import { NextPage } from "next";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect } from "react";
+import { useCallback, useLayoutEffect } from "react";
 import { isMobile } from "react-device-detect";
 import MovieDetailSection from "src/components/model/movie/MovieDetailSection";
 import { useThemeValue } from "src/components/ui/PageTemplate";
@@ -20,14 +20,22 @@ const MovieDetailPageComponent: NextPage<Props> = ({ movie }) => {
   const router = useRouter();
   const setHeaderVisible = useSetGlobalState(isHeaderVisible);
 
-  useEffect(() => {
+  // useEffect だと一覧に戻った後でヘッダーが現れ、その高さ分だけ
+  // 復元されたスクロール位置がずれる
+  useLayoutEffect(() => {
     setHeaderVisible(false);
     return () => setHeaderVisible(true);
   }, [setHeaderVisible]);
 
   const handleClickCloseIconButton = useCallback(() => {
-    router.push("/movies");
-  }, []);
+    // push だと一覧の先頭に戻ってしまうため、履歴があれば戻って
+    // スクロール位置を復元する
+    if (window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/movies");
+    }
+  }, [router]);
 
   const { darkTheme } = useThemeValue();
 
