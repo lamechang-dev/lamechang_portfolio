@@ -3,7 +3,8 @@
 @import "~tailwindcss/utilities";
 
 /* src/context/ui/theme の themeInitScript を参照 */
-html[data-light-theme-pending] {
+html[data-light-theme-pending],
+html[data-light-theme-pending] body {
   background-color: theme("colors.lightDefault");
 }
 html[data-light-theme-pending] body {
