@@ -12,6 +12,8 @@ import { getImageUrlFromMovie } from "src/domain/movies/getter";
 import { FadeInImage } from "src/components/ui/FadeInImage";
 import CollapsibleText from "src/components/ui/CollapsibleText";
 import { useRef, useState } from "react";
+import { useGlobalValue } from "src/context/hooks";
+import { muiThemeType } from "src/context/ui/theme";
 
 type Props = {
   movie?: Movie;
@@ -27,6 +29,7 @@ const MovieDetailSection: React.FC<Props> = ({
   movie,
   onClickCloseButton,
 }) => {
+  const isLight = useGlobalValue(muiThemeType) === "light";
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [slideDistance, setSlideDistance] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -62,7 +65,7 @@ const MovieDetailSection: React.FC<Props> = ({
         "relative",
         "h-dvh",
         "overflow-hidden",
-        "bg-darkDefault"
+        isLight ? "bg-lightDefault" : "bg-darkDefault"
       )}
     >
       {/* Poster image - fits full width, aspect ratio preserved */}
@@ -83,7 +86,7 @@ const MovieDetailSection: React.FC<Props> = ({
           "top-0",
           "h-28",
           "bg-gradient-to-b",
-          "from-darkDefault",
+          isLight ? "from-lightDefault" : "from-darkDefault",
           "to-transparent",
           "z-10"
         )}
@@ -114,8 +117,9 @@ const MovieDetailSection: React.FC<Props> = ({
           "rounded-t-3xl",
           "backdrop-blur-md",
           "bg-gradient-to-b",
-          "from-black/20",
-          "to-darkDefault",
+          isLight
+            ? "from-white/70 to-lightDefault"
+            : "from-black/20 to-darkDefault",
           "overflow-y-auto",
           "flex",
           "flex-col",
@@ -147,7 +151,12 @@ const MovieDetailSection: React.FC<Props> = ({
           )}
         >
           <div
-            className={clsx("w-10", "h-1", "bg-white/30", "rounded-full")}
+            className={clsx(
+              "w-10",
+              "h-1",
+              isLight ? "bg-black/30" : "bg-white/30",
+              "rounded-full"
+            )}
           />
         </button>
 
@@ -155,7 +164,7 @@ const MovieDetailSection: React.FC<Props> = ({
           className={clsx(
             "text-xl",
             "font-bold",
-            "text-white",
+            isLight ? "text-lightPrimaryMain" : "text-white",
             "animate-fade-in-up",
             "shrink-0"
           )}
@@ -171,7 +180,7 @@ const MovieDetailSection: React.FC<Props> = ({
             <Typography
               className={clsx(
                 "text-xs",
-                "text-gray-400",
+                isLight ? "text-gray-700" : "text-gray-400",
                 "animate-fade-in-up",
                 "[animation-delay:0.25s]"
               )}
@@ -210,7 +219,11 @@ const MovieDetailSection: React.FC<Props> = ({
               text={movie.overview}
               maxLines={3}
               typographyProps={{
-                className: clsx("text-sm", "text-gray-300", "leading-relaxed"),
+                className: clsx(
+                  "text-sm",
+                  isLight ? "text-gray-800" : "text-gray-300",
+                  "leading-relaxed"
+                ),
               }}
             />
           </div>

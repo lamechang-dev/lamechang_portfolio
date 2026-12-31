@@ -1,14 +1,12 @@
 "use client";
 
-import { CssBaseline, Dialog, ThemeProvider } from "@mui/material";
+import { Dialog } from "@mui/material";
 import { NextPage } from "next";
 import { useRouter } from "next/navigation";
 import { useCallback, useLayoutEffect } from "react";
 import { isMobile } from "react-device-detect";
 import MovieDetailSection from "src/components/model/movie/MovieDetailSection";
-import { useThemeValue } from "src/components/ui/PageTemplate";
 import { Movie } from "src/domain/movies/model";
-import { useBodyBackgroundColor } from "src/lib/useBodyBackgroundColor";
 import { useSetGlobalState } from "src/context/hooks";
 import { isHeaderVisible } from "src/context/ui/header";
 
@@ -37,15 +35,10 @@ const MovieDetailPageComponent: NextPage<Props> = ({ movie }) => {
     }
   }, [router]);
 
-  const { darkTheme } = useThemeValue();
-
-  useBodyBackgroundColor(darkTheme.palette.background.default);
-
   return (
     <>
       {movie && (
-        <ThemeProvider theme={darkTheme}>
-          <CssBaseline />
+        <>
           {isMobile ? (
             <MovieDetailSection
               movie={movie}
@@ -65,7 +58,7 @@ const MovieDetailPageComponent: NextPage<Props> = ({ movie }) => {
               />
             </Dialog>
           )}
-        </ThemeProvider>
+        </>
       )}
     </>
   );
