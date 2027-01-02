@@ -1,3 +1,9 @@
+/**
+ * TMDB API の応答の型。axios-case-converter で camelCase に変換した後の形で、
+ * 使う項目だけを定義する。
+ * 公式の仕様: https://developer.themoviedb.org/openapi/tmdb-api.json
+ */
+
 export type TmdbV3MoviesResponse = {
   results: Array<TmdbV3Movie>;
 };
@@ -10,7 +16,6 @@ export type TmdbV3Movie = {
   genres: Array<TmdbV3Genre>;
   id?: number;
   posterPath?: string | null;
-  homePage?: string;
   title: string;
   overview?: string;
   voteAverage?: number;
@@ -23,7 +28,6 @@ export type TmdbV3MyFavoriteMovie = {
   genreIds?: Array<TmdbV3Genre["id"]>;
   id?: number;
   posterPath?: string | null;
-  homePage?: string;
   voteAverage?: number;
   voteCount?: number;
   overview?: string;
