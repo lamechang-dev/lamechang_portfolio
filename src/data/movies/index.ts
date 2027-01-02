@@ -1,4 +1,4 @@
-import { AxiosInstance } from "axios";
+import axios, { AxiosInstance } from "axios";
 import { Movie, MovieList } from "src/domain/movies/model";
 import { tmdbApiClient } from "../adapters/index";
 import {
@@ -30,23 +30,21 @@ const getLatestMovies: (
   return data.results.map((v3Movie) => convertTmdbV3Movie2Movie(v3Movie));
 };
 
+/** 映画が存在しない場合は null を返す。通信の失敗などは例外のまま投げる */
 export const getMovieById: (
   id: number,
   apiClient?: AxiosInstance
-) => Promise<Movie> = async (id, apiClient = tmdbApiClient) => {
-  const { data } = await apiClient.get<TmdbV3MovieResponse>(`movie/${id}`);
+) => Promise<Movie | null> = async (id, apiClient = tmdbApiClient) => {
+  try {
+    const { data } = await apiClient.get<TmdbV3MovieResponse>(`movie/${id}`);
 
-  return convertTmdbV3Movie2Movie(data);
-};
-
-const getMoviesByIds: (ids: number[]) => Promise<MovieList> = async (
-  ids
-) => {
-  const movieList = await Promise.all(ids.map((id) => getMovieById(id))).then(
-    (values) => values
-  );
-
-  return movieList;
+    return convertTmdbV3Movie2Movie(data);
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 404) {
+      return null;
+    }
+    throw error;
+  }
 };
 
 export const getMyFavoriteMovies: (
